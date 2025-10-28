@@ -1,0 +1,22 @@
+{
+  "name": "creative-digital-library",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:check": "npm run build && node -e \"const fs=require('fs');const files=fs.readdirSync('dist/assets').filter(f=>f.endsWith('.js')&&f!=='index-'+fs.readdirSync('dist/assets').find(f=>f.startsWith('index-')&&f.endsWith('.js')).split('-')[1]);if(files.length>1){console.error('ERRO: Múltiplos arquivos JS encontrados:',files);process.exit(1);}else{console.log('OK: Build gerou apenas um arquivo JS');}\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react-dom": "^19.2.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "6.4.1"
+  }
+}

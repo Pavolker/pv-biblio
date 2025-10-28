@@ -1,0 +1,64 @@
+[build]
+  # Comando de build para Vite
+  # Usar npm ci para instalação limpa e garantir versões corretas
+  command = "rm -rf node_modules/.vite dist .vite && npm ci && npm run build"
+  # Diretório de publicação gerado pelo Vite
+  publish = "dist"
+
+[build.environment]
+  # Versão do Node.js (usar versão LTS estável)
+  NODE_VERSION = "20"
+  # Variáveis para garantir build estável
+  CI = "true"
+  NODE_OPTIONS = "--max_old_space_size=4096"
+  # Garantir que npm use package-lock.json
+  NPM_CONFIG_AUDIT = "false"
+  NPM_CONFIG_FUND = "false"
+
+# Configurações de redirecionamento para SPA (Single Page Application)
+[[redirects]]
+  # SPA fallback - todas as rotas redirecionam para index.html
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de segurança para produção
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Segurança básica
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    # Cache menor para HTML
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    # Cache longo para assets estáticos (JS, CSS)
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    # Cache longo para imagens PNG
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    # Cache longo para imagens JPG
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.JPG"
+  [headers.values]
+    # Cache longo para imagens JPG (maiúsculas)
+    Cache-Control = "public, max-age=31536000, immutable"
+
